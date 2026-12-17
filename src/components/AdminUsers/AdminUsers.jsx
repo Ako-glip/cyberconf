@@ -19,7 +19,7 @@ export function AdminUsers() {
     try {
       await changeUserType(token, user.id, newType);
       setUsers((prev) => prev.map((u) => (u.id === user.id ? { ...u, type: newType } : u)));
-      setMessage({ type: "success", text: `${user.id} est maintenant ${newType}.` });
+      setMessage({ type: "success", text: `${user.id} possède désormais le rôle « ${newType} ».` });
     } catch (err) {
       setMessage({ type: "error", text: err.message });
       if (err.status === 404) reload();
@@ -30,10 +30,10 @@ export function AdminUsers() {
 
   return (
     <>
-      <title>Admin utilisateurs · CyberConf</title>
-      <meta name="description" content="Gestion des utilisateurs de CyberConf." />
+      <title>Gestion des utilisateurs · CyberConf</title>
+      <meta name="description" content="Consultez les comptes et gérez les rôles des utilisateurs de CyberConf." />
 
-      <h1 className={styles.title}>Utilisateurs</h1>
+      <h1 className={styles.title}>Gestion des utilisateurs</h1>
 
       {message && <Alert type={message.type}>{message.text}</Alert>}
       {loading && <Loader />}
@@ -44,9 +44,9 @@ export function AdminUsers() {
           <table className={styles.table}>
             <thead>
               <tr>
-                <th>Login</th>
-                <th>Type</th>
-                <th>Action</th>
+                <th>Identifiant</th>
+                <th>Rôle</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -68,7 +68,7 @@ export function AdminUsers() {
                         onClick={() => handleChangeType(user)}
                         disabled={isSelf || changingId === user.id}
                       >
-                        {isAdminUser ? "Passer en user" : "Passer en admin"}
+                        {isAdminUser ? "Rétrograder en utilisateur" : "Promouvoir administrateur"}
                       </Button>
                     </td>
                   </tr>

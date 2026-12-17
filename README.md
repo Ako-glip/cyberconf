@@ -1,57 +1,68 @@
 # CyberConf – Les conférences
 
-Front React d'une application de consultation et de gestion de conférences, branché sur l'API fournie (Docker).
+Application front-end développée avec React pour consulter les conférences et gérer leur contenu. Elle communique avec l'API fournie dans le cadre du projet, démarrée séparément avec Docker.
 
 ## Prérequis
 
-- Node.js 20.9 ou plus
-- Docker Desktop démarré
+- Node.js version 20.9 ou supérieure
+- Docker Desktop installé et démarré
 
-## Lancer l'API
+## Démarrer l'API
 
-1. Créer un dossier `api-cyberconf` contenant le `docker-compose.yml` du sujet.
-2. Dans ce dossier : `docker compose up`
-3. Documentation de l'API : http://localhost:4555
-4. Compte administrateur : `admin` / `admin`
+1. Créez un dossier nommé `api-cyberconf`.
+2. Ajoutez-y le fichier `docker-compose.yml` fourni avec le sujet.
+3. Depuis ce dossier, démarrez les services :
 
-## Lancer le front
+   ```bash
+   docker compose up
+   ```
+
+4. La documentation de l'API est disponible à l'adresse http://localhost:4555.
+5. Pour les tests locaux, le compte administrateur de démonstration est `admin` / `admin`.
+
+## Démarrer l'application front-end
+
+À la racine du projet, installez les dépendances puis lancez le serveur de développement :
 
 ```bash
 npm install
 npm run dev
 ```
 
-L'application est disponible sur http://localhost:5173. L'URL de l'API est définie une seule fois dans `src/services/api.js`.
+L'application est accessible sur http://localhost:5173. L'adresse de l'API est centralisée dans le fichier `src/services/api.js`.
 
 ## Fonctionnalités
 
-- Accueil : liste des conférences (carte, date en français), lien vers la fiche
-- Fiche d'une conférence : toutes les informations, couleurs de la conférence appliquées
-- Connexion et inscription, token conservé dans le `localStorage`, déconnexion
-- Navigation adaptée à l'état de connexion et au rôle (`/isadmin`)
-- Routes admin protégées (redirection si non connecté ou non admin)
-- Admin conférences : création, modification (même formulaire pré-rempli), suppression confirmée, intervenants dynamiques
-- Admin utilisateurs : changement de type, bouton désactivé sur son propre compte
-- Page 404 : URL inconnue et conférence inexistante
-- Chargement, boutons désactivés pendant l'envoi, erreurs API lisibles, erreurs de validation sous les champs
-- Erreur 401 : déconnexion et redirection vers la page de connexion
+- Consultation de la liste des conférences et accès à leur fiche détaillée
+- Affichage des dates au format français et des couleurs associées à chaque conférence
+- Création de compte, connexion et déconnexion
+- Conservation de la session dans le `localStorage`
+- Navigation adaptée à l'état de connexion et au rôle de l'utilisateur, vérifié via `/isadmin`
+- Protection des pages d'administration côté front-end
+- Administration des conférences : création, modification et suppression
+- Administration des utilisateurs : modification du type de compte
+- Page 404 pour les URL inconnues et les conférences introuvables
+- États de chargement, boutons désactivés pendant l'envoi et messages d'erreur lisibles
+- Gestion des réponses 401 avec fermeture de session et redirection vers la page de connexion
 
 ## Organisation du projet
 
 ```
 src/
-├── components/     un dossier par composant (+ shared/ pour les composants partagés)
-├── constants/      messages d'erreur, types d'utilisateur
-├── context/        AuthContext (token, login, rôle)
-├── hooks/          useLocalStorage, useConferences, useConference, useUsers
-├── services/       appels à l'API (api.js, auth.js, conferences.js, users.js)
-├── utils/          formatDate, gestion des erreurs de formulaire
-└── main.jsx        routes
+├── components/     composants de l'interface (+ shared/ pour les composants partagés)
+├── constants/      constantes, messages d'erreur et types d'utilisateur
+├── context/        contexte d'authentification (session et rôle)
+├── hooks/          hooks personnalisés (stockage local et données)
+├── services/       communication avec l'API
+├── utils/          formatage des dates et gestion des erreurs de formulaire
+└── main.jsx        configuration des routes
 ```
 
 ## Choix techniques
 
-- Vite + React Router, CSS Modules
-- Les composants n'appellent jamais `fetch` : tout passe par `services/`
-- L'état de connexion est partagé avec un Context
-- Les erreurs de l'API sont converties en objets `Error` avec `status`, `code` et `details`
+- Vite pour le serveur de développement et React pour l'interface
+- React Router pour la navigation
+- CSS Modules pour isoler les styles des composants
+- Une couche `services/` centralise les appels réseau : les composants n'utilisent pas directement `fetch`
+- Un Context React partage l'état d'authentification dans l'application
+- Les erreurs de l'API sont converties en objets `Error` contenant notamment `status`, `code` et `details`

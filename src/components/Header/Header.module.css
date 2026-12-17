@@ -1,0 +1,66 @@
+.header {
+  background: var(--ink);
+  color: #fff;
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  flex: 1;
+}
+
+.nav a {
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  color: #c3d0da;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: #fff;
+}
+
+.nav a[aria-current="page"] {
+  border-bottom-color: var(--primary-2);
+  color: #fff;
+}
+
+.session {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.session button {
+  color: #fff;
+  border-color: #5b6b79;
+  padding: 0.35rem 0.8rem;
+}
+
+.session button:hover:not(:disabled) {
+  border-color: #fff;
+}
+
+.user {
+  color: #c3d0da;
+  font-size: 0.9rem;
+}

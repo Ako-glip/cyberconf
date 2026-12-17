@@ -1,0 +1,13 @@
+.notFound {
+  max-width: 480px;
+  margin: 5rem auto;
+  padding: 0 1.25rem;
+}
+
+.notFound h1 {
+  margin-bottom: 0.5rem;
+}
+
+.notFound p {
+  color: var(--muted);
+}

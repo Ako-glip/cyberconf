@@ -1,0 +1,52 @@
+/* Variables CSS : définies une fois ici sur :root, réutilisées partout avec var(--nom) */
+:root {
+  --bg: #f3f6f8;
+  --surface: #ffffff;
+  --ink: #0f2230;
+  --muted: #566774;
+  --line: #dde4ea;
+  --line-strong: #b4c0ca;
+  --primary: #005470;
+  --primary-dark: #003d52;
+  --primary-2: #0092a3;
+  --danger: #b3261e;
+  --danger-soft: #fdecea;
+  --success: #1b6b45;
+  --success-soft: #e6f4ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+}
+
+#root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+/* :focus-visible : contour affiché seulement pour la navigation au clavier */
+:focus-visible {
+  outline: 3px solid var(--primary-2);
+  outline-offset: 2px;
+}

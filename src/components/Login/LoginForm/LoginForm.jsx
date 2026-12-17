@@ -29,12 +29,13 @@ export function LoginForm() {
       setLoading(false);
     }
   };
-/* autoComplete : indique au navigateur quel identifiant ou mot de passe enregistré et proposer */
+
+  // Les attributs autoComplete aident le navigateur à proposer les identifiants enregistrés.
   return (
     <form className={formStyles.form} onSubmit={handleSubmit}>
       <h1 className={styles.title}>Connexion</h1>
       {error && <Alert type="error">{error.message}</Alert>}
-      <Field label="Login" error={fieldErrors.id}>
+      <Field label="Identifiant" error={fieldErrors.id}>
         <input value={id} onChange={(e) => setId(e.target.value)} autoComplete="username" />
       </Field>
       <Field label="Mot de passe" error={fieldErrors.password}>

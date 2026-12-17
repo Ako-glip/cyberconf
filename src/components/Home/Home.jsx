@@ -1,0 +1,29 @@
+import { useConferences } from "../../hooks/useConferences";
+import { Alert, Loader } from "../shared";
+import { ConferenceCard } from "./ConferenceCard/ConferenceCard";
+import styles from "./Home.module.css";
+
+export function Home() {
+  const { conferences, loading, error } = useConferences();
+
+  return (
+    <>
+      <title>Accueil · CyberConf</title>
+      <meta name="description" content="Toutes les conférences CyberConf : dates, intervenants et programme." />
+
+      <h1 className={styles.title}>Les conférences</h1>
+
+      {loading && <Loader />}
+      {error && <Alert type="error">{error.message}</Alert>}
+      {!loading && !error && conferences.length === 0 && (
+        <p className={styles.empty}>Aucune conférence pour le moment.</p>
+      )}
+
+      <div className={styles.grid}>
+        {conferences.map((conference) => (
+          <ConferenceCard key={conference.id} conference={conference} />
+        ))}
+      </div>
+    </>
+  );
+}

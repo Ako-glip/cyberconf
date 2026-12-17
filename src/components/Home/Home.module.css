@@ -1,0 +1,14 @@
+.title {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+}
+
+.empty {
+  color: var(--muted);
+}
+/* grid + auto-fill/minmax : autant de colonnes de 290px minimum que la largeur le permet, sans media query */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.5rem;
+}

@@ -35,8 +35,8 @@ export function SignupForm() {
     <form className={formStyles.form} onSubmit={handleSubmit}>
       <h2 className={styles.title}>Inscription</h2>
       {error && <Alert type="error">{error.message}</Alert>}
-      {success && <Alert type="success">Compte créé, vous pouvez maintenant vous connecter.</Alert>}
-      <Field label="Login" error={fieldErrors.id}>
+      {success && <Alert type="success">Votre compte a bien été créé. Vous pouvez maintenant vous connecter.</Alert>}
+      <Field label="Identifiant" error={fieldErrors.id}>
         <input value={id} onChange={(e) => setId(e.target.value)} autoComplete="username" />
       </Field>
       <Field label="Mot de passe" error={fieldErrors.password}>

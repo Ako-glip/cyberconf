@@ -1,0 +1,12 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+}

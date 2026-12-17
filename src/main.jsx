@@ -39,6 +39,8 @@ const router = createBrowserRouter([
           </AdminRoute>
         ),
       },
+      // * : route « attrape-tout », affichée pour toute URL inconnue (le menu reste visible)
+      { path: "*", element: <NotFound /> },
     ],
   },
 ]);

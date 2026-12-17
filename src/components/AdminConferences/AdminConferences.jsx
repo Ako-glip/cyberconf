@@ -40,13 +40,13 @@ export function AdminConferences() {
 
   const handleDelete = async (conference) => {
     // window.confirm : boîte de dialogue native qui renvoie true si l'utilisateur valide
-    if (!window.confirm(`Supprimer la conférence « ${conference.title} » ?`)) return;
+    if (!window.confirm(`Voulez-vous vraiment supprimer la conférence « ${conference.title} » ?`)) return;
     setDeletingId(conference.id);
     setMessage(null);
     try {
       await deleteConference(token, conference.id);
       setConferences((prev) => prev.filter((c) => c.id !== conference.id));
-      setMessage({ type: "success", text: "Conférence supprimée." });
+      setMessage({ type: "success", text: "La conférence a bien été supprimée." });
     } catch (err) {
       setMessage({ type: "error", text: err.message });
       if (err.status === 404) reload();
@@ -57,12 +57,12 @@ export function AdminConferences() {
 
   return (
     <>
-      <title>Admin conférences · CyberConf</title>
-      <meta name="description" content="Gestion des conférences de CyberConf." />
+      <title>Gestion des conférences · CyberConf</title>
+      <meta name="description" content="Gérez les conférences proposées sur CyberConf." />
 
       <div className={styles.header}>
-        <h1 className={styles.title}>Conférences</h1>
-        {!isFormOpen && <Button onClick={openCreate}>Ajouter une conférence</Button>}
+        <h1 className={styles.title}>Gestion des conférences</h1>
+        {!isFormOpen && <Button onClick={openCreate}>Créer une conférence</Button>}
       </div>
 
       {message && <Alert type={message.type}>{message.text}</Alert>}
@@ -80,7 +80,7 @@ export function AdminConferences() {
       {error && <Alert type="error">{error.message}</Alert>}
 
       {!loading && !error && conferences.length === 0 && (
-        <p className={styles.empty}>Aucune conférence. Ajoutez la première.</p>
+        <p className={styles.empty}>Aucune conférence pour le moment. Vous pouvez en créer une.</p>
       )}
 
       <ul className={styles.list}>
@@ -103,7 +103,7 @@ export function AdminConferences() {
                 onClick={() => handleDelete(conference)}
                 disabled={deletingId === conference.id}
               >
-                {deletingId === conference.id ? "Suppression…" : "Supprimer"}
+                {deletingId === conference.id ? "Suppression en cours…" : "Supprimer"}
               </Button>
             </div>
           </li>

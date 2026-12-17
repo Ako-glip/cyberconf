@@ -9,14 +9,14 @@ export function Home() {
   return (
     <>
       <title>Accueil · CyberConf</title>
-      <meta name="description" content="Découvrez les conférences CyberConf, leurs dates, leurs intervenants et leur programme." />
+      <meta name="description" content="Parcourez les conférences CyberConf, consultez leur programme et découvrez les intervenants qui prennent la parole." />
 
-      <h1 className={styles.title}>Découvrez nos conférences</h1>
+      <h1 className={styles.title}>Explorez les conférences à venir</h1>
 
       {loading && <Loader />}
       {error && <Alert type="error">{error.message}</Alert>}
       {!loading && !error && conferences.length === 0 && (
-        <p className={styles.empty}>Aucune conférence n'est disponible pour le moment. Revenez bientôt pour découvrir les prochains événements.</p>
+        <p className={styles.empty}>Le programme ne contient aucune conférence pour le moment. Revenez prochainement pour découvrir les prochains rendez-vous.</p>
       )}
 
       <div className={styles.grid}>

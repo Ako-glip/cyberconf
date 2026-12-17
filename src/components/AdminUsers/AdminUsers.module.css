@@ -1,0 +1,53 @@
+.title {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table th {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.self {
+  color: var(--muted);
+}
+
+.badge,
+.badgeAdmin {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge {
+  background: var(--line);
+}
+
+.badgeAdmin {
+  background: var(--primary);
+  color: #fff;
+}

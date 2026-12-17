@@ -1,7 +1,7 @@
 import { Button } from "../../../shared";
 import styles from "./SpeakersEditor.module.css";
 
-// crypto.randomUUID() : API du navigateur qui génère un identifiant unique, utilisé comme key React
+// crypto.randomUUID() : API du navigateur qui génère un identifiant unique, utilisé comme key React.
 export function SpeakersEditor({ speakers, onChange, error }) {
   const addSpeaker = () => {
     onChange([...speakers, { key: crypto.randomUUID(), firstname: "", lastname: "" }]);
@@ -21,7 +21,7 @@ export function SpeakersEditor({ speakers, onChange, error }) {
     <fieldset className={styles.fieldset}>
       <legend className={styles.legend}>Intervenants</legend>
 
-      {speakers.length === 0 && <p className={styles.empty}>Aucun intervenant.</p>}
+      {speakers.length === 0 && <p className={styles.empty}>Aucun intervenant ajouté pour le moment.</p>}
 
       {speakers.map((speaker) => (
         <div key={speaker.key} className={styles.row}>
@@ -32,7 +32,7 @@ export function SpeakersEditor({ speakers, onChange, error }) {
             onChange={(e) => updateSpeaker(speaker.key, "firstname", e.target.value)}
           />
           <input
-          // aria-label : nom du champ lu par les lecteurs d'écran, car il n'y a pas de <label> visible
+          // aria-label : nom du champ lu par les lecteurs d'écran, car il n'y a pas de <label> visible.
             aria-label="Nom"
             placeholder="Nom"
             value={speaker.lastname}

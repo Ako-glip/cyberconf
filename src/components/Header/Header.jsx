@@ -20,18 +20,18 @@ export function Header() {
           </NavLink>
           {isAdmin && (
             <>
-              <NavLink to="/admin/conferences">Admin conférences</NavLink>
-              <NavLink to="/admin/users">Admin utilisateurs</NavLink>
+              <NavLink to="/admin/conferences">Gestion des conférences</NavLink>
+              <NavLink to="/admin/users">Gestion des utilisateurs</NavLink>
             </>
           )}
-          {!isLoggedIn && <NavLink to="/login">Connexion</NavLink>}
+          {!isLoggedIn && <NavLink to="/login">Se connecter</NavLink>}
         </nav>
 
         {isLoggedIn && (
           <div className={styles.session}>
             <span className={styles.user}>{currentLogin}</span>
             <Button variant="secondary" onClick={signOut}>
-              Déconnexion
+              Se déconnecter
             </Button>
           </div>
         )}
